@@ -1,0 +1,57 @@
+version: v0.4
+project:
+  name: Smale's mean value problem
+  description: >
+    Three bounds for the ratio of a polynomial's secant slope at a critical
+    point to its derivative at the evaluation point. The general bound is
+    four. The two special cases give (d-1)/d.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: Apache-2.0
+sources:
+  - title: The fundamental theorem of algebra and complexity theory
+    authors: ["Steve Smale"]
+    id: "DOI:10.1090/S0273-0979-1981-14858-8"
+    type: article
+    relationship: independently-proves
+  - title: Critical points and values of complex polynomials
+    authors: ["David Tischler"]
+    id: "DOI:10.1016/0885-064X(89)90019-8"
+    type: article
+    relationship: independently-proves
+  - title: Formal Conjectures
+    id: "FormalConjectures/Wikipedia/MeanValueProblem.lean@f606af160664c5a10952e9a957b100a1cd45bbeb"
+    type: statement collection
+    relationship: formalizes
+    license: Apache-2.0
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C10", "30C80"]
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      tool_setup: "Lean 4 and the pinned Mathlib distribution"
+status:
+  scope: "The three solved variants in the pinned Formal Conjectures file."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: MeanValueProblem.mean_value_problem_leq_4
+      file: MeanValueProblem/Smale.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: MeanValueProblem.mean_value_problem_of_real_roots
+      file: MeanValueProblem/RealRoots.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: MeanValueProblem.mean_value_problem_of_roots_same_norm
+      file: MeanValueProblem/SameNorm.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+fidelity:
+  divergences: "All three theorem signatures match the pinned upstream declarations, including the unused real parameter K."
+review:
+  status: self-assessed
+  reviewers: []
