@@ -29,3 +29,7 @@ bash scripts/verify-comparator.sh
 The comparison checks the solution with Lean, NanoDa, and con-ron. The script uses the toolchain’s unsandboxed mode on macOS and bubblewrap on Linux. To compare the statement bytes against an existing pinned source checkout, run `python3 scripts/check-upstream.py /path/to/formal-conjectures`.
 
 The mathematical sources are [Smale (1981)](https://doi.org/10.1090/S0273-0979-1981-14858-8) and [Tischler (1989)](https://doi.org/10.1016/0885-064X(89)90019-8). The Lean source is released under the [Apache License 2.0](LICENSE).
+
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`Codex`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
