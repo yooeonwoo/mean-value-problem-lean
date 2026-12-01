@@ -1,24 +1,24 @@
 # Smale’s mean value problem
 
-Let $p$ be a complex polynomial of degree $d \ge 2$. For each $z$, these theorems give a critical point $c$ satisfying
+Let $p$ be a complex polynomial of degree $d \ge 2$. For each $z$, Smale's (1981) general theorem gives a critical point $c$ satisfying
 
 $$
-\frac{|p(z)-p(c)|}{|z-c|}\le A\,|p'(z)|.
+\frac{|p(z)-p(c)|}{|z-c|}\le 4\,|p'(z)|.
 $$
 
-| Hypothesis | Bound $A$ | Proof |
-| --- | --- | --- |
-| Any complex polynomial | 4 | [Smale.lean](MeanValueProblem/Smale.lean) |
-| Every solution of $p(x)=p(z)$ has imaginary part equal to that of $z$ | $(d-1)/d$ | [RealRoots.lean](MeanValueProblem/RealRoots.lean) |
-| All solutions of $p(x)=p(z)$ other than $z$ are equally distant from $z$ | $(d-1)/d$ | [SameNorm.lean](MeanValueProblem/SameNorm.lean) |
+| Scope | Hypothesis | Bound $A$ | Proof |
+| --- | --- | --- | --- |
+| Selected in `comparator.json` | Any complex polynomial | 4 | [Smale.lean](MeanValueProblem/Smale.lean) |
 
-If $z$ is critical, each proof takes $c=z$, using Lean’s convention for division by zero.
+*(The two $(d-1)/d$ special cases [RealRoots.lean](MeanValueProblem/RealRoots.lean) and [SameNorm.lean](MeanValueProblem/SameNorm.lean) remain proved in the library as contextual modules outside `comparator.json`, as they are separately registered in [`PALOMAR-2026-11-30-000024`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000024&version=1).)*
 
-The general proof lifts a disk of regular values to an inverse branch through $z$. A proof of the Koebe one-quarter estimate bounds the derivative of that branch using the coefficients of a geometric series and a polynomial estimate on a set projecting onto the unit interval. In the real-root case, Gauss–Lucas places the critical points on a line. Integrating a bound on the derivative along a segment to a selected critical point gives the stated ratio. In the equal-distance case, the proof bounds a squared Vandermonde determinant and takes a product over the critical points with multiplicity.
+If $z$ is critical, the proof takes $c=z$, using Lean’s convention for division by zero.
+
+The general proof lifts a disk of regular values to an inverse branch through $z$. A proof of the Koebe one-quarter estimate bounds the derivative of that branch using the coefficients of a geometric series and a polynomial estimate on a set projecting onto the unit interval.
 
 ## Statements and verification
 
-[Challenge.lean](Challenge.lean) contains the three upstream theorem statements with deliberate `sorry` placeholders. All three come from `FormalConjectures/Wikipedia/MeanValueProblem.lean` at commit `f606af160664c5a10952e9a957b100a1cd45bbeb`. [comparator.json](comparator.json) selects all three theorem names and sets `"definition_names": []`. The permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+[Challenge.lean](Challenge.lean) contains Smale's general theorem statement `MeanValueProblem.mean_value_problem_leq_4` with a deliberate `sorry` placeholder. It comes from `FormalConjectures/Wikipedia/MeanValueProblem.lean` at commit `f606af160664c5a10952e9a957b100a1cd45bbeb`. [comparator.json](comparator.json) selects that theorem name and sets `"definition_names": []`. The permitted axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
 ```sh
 lake build

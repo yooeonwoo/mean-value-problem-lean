@@ -2,9 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "MeanValueProblem.mean_value_problem_leq_4",
-    "MeanValueProblem.mean_value_problem_of_real_roots",
-    "MeanValueProblem.mean_value_problem_of_roots_same_norm"
+    "MeanValueProblem.mean_value_problem_leq_4"
   ],
   "definition_names": [],
   "permitted_axioms": [
